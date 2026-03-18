@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Buscar Libros - Biblioteca Digital</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f4f6f9;
+margin:0;
+}
+
+header{
+background:#2c3e50;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+width:80%;
+margin:auto;
+margin-top:30px;
+}
+
+.buscador{
+display:flex;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.buscador input{
+width:300px;
+padding:10px;
+border:1px solid #ccc;
+border-radius:5px;
+margin-right:10px;
+}
+
+.buscador button{
+padding:10px 20px;
+border:none;
+background:#4ca1af;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.buscador button:hover{
+background:#2c3e50;
+}
+
+.libros{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+gap:20px;
+}
+
+.libro{
+background:white;
+padding:15px;
+border-radius:8px;
+box-shadow:0px 3px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.libro h3{
+margin:10px 0;
+}
+
+.libro p{
+color:gray;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h2>Búsqueda de Libros</h2>
+</header>
+
+<div class="container">
+
+<div class="buscador">
+
+<input type="text" id="buscar" placeholder="Buscar libro o autor...">
+<button onclick="buscarLibro()">Buscar</button>
+
+</div>
+
+<div class="libros" id="listaLibros">
+
+<div class="libro">
+<h3>El Principito</h3>
+<p>Autor: Antoine de Saint-Exupéry</p>
+</div>
+
+<div class="libro">
+<h3>Cien años de soledad</h3>
+<p>Autor: Gabriel García Márquez</p>
+</div>
+
+<div class="libro">
+<h3>Don Quijote</h3>
+<p>Autor: Miguel de Cervantes</p>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function buscarLibro(){
+
+let input = document.getElementById("buscar").value.toLowerCase();
+let libros = document.querySelectorAll(".libro");
+
+libros.forEach(libro => {
+
+let texto = libro.innerText.toLowerCase();
+
+if(texto.includes(input)){
+libro.style.display="block";
+}else{
+libro.style.display="none";
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
