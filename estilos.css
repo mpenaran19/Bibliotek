@@ -21,6 +21,29 @@ body {
     max-width: 350px; 
     box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
     text-align: center;
+    position: relative; /* Importante para que el monito se guíe por esta caja */
+}
+
+/* Estilos del monito inteligente */
+.monito-contenedor {
+    position: absolute;
+    top: -60px;    /* Ajusta qué tan arriba sale */
+    right: -25px;  /* Ajusta qué tan a la derecha sale */
+    width: 110px;  /* Tamaño del monito */
+    z-index: 10;
+    pointer-events: none; /* Para que no estorbe si quieres hacer clic cerca */
+}
+
+.monito-img {
+    width: 100%;
+    height: auto;
+    /* Efecto de flotación suave */
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
 }
 
 h2 {
@@ -102,5 +125,10 @@ button:active {
 @media (max-width: 400px) {
     .contenedor {
         padding: 30px 20px; 
+    }
+    .monito-contenedor {
+        width: 90px; /* Un poco más pequeño en celulares */
+        top: -50px;
+        right: -15px;
     }
 }
