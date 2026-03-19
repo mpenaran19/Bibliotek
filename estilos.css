@@ -13,31 +13,31 @@ body {
     padding: 20px; 
 }
 
+/* Mantiene el mismo ancho que el login */
 .contenedor {
     background: white;
-    padding: 40px;
+    padding: 30px 35px; /* Reduje el padding de 40px a 30px para dar más aire */
     border-radius: 12px;
     width: 90%; 
     max-width: 350px; 
     box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
     text-align: center;
-    position: relative; /* Importante para que el monito se guíe por esta caja */
+    position: relative;
 }
 
-/* Estilos del monito inteligente */
+/*estilos del monito (sin cambios en posición)*/
 .monito-contenedor {
     position: absolute;
-    top: -60px;    /* Ajusta qué tan arriba sale */
-    right: -25px;  /* Ajusta qué tan a la derecha sale */
-    width: 110px;  /* Tamaño del monito */
+    top: -30px;    
+    right: -105px;  
+    width: 110px;  
     z-index: 10;
-    pointer-events: none; /* Para que no estorbe si quieres hacer clic cerca */
+    pointer-events: none;
 }
 
 .monito-img {
     width: 100%;
     height: auto;
-    /* Efecto de flotación suave */
     animation: flotar 3s ease-in-out infinite;
 }
 
@@ -61,23 +61,24 @@ p {
 form {
     display: flex;
     flex-direction: column;
-    margin-top: 15px;
+    margin-top: 10px; /* Un poco menos de margen arriba */
 }
 
+/* Ajuste para que no se vea comprimido en el registro */
 label {
     text-align: left;
-    font-size: 13px;
-    margin-top: 10px;
+    font-size: 12px; /* Un punto más pequeño para ganar espacio */
+    margin-top: 8px; /* Reduje de 10px a 8px */
     color: #333;
     font-weight: bold;
 }
 
 input {
-    padding: 12px; 
-    margin-top: 5px;
+    padding: 10px; /* Reduje de 12px a 10px para que no sea tan alto */
+    margin-top: 4px; /* Un poquito más pegado al label */
     border-radius: 6px;
     border: 1px solid #ccc;
-    font-size: 16px; 
+    font-size: 15px; 
     transition: border-color 0.3s;
 }
 
@@ -87,7 +88,7 @@ input:focus {
 }
 
 button {
-    margin-top: 25px;
+    margin-top: 20px; /* Reduje de 25px a 20px */
     padding: 12px;
     border: none;
     border-radius: 6px;
@@ -108,7 +109,7 @@ button:active {
 }
 
 .link {
-    margin-top: 20px;
+    margin-top: 15px; /* Reduje de 20px a 15px */
     font-size: 13px;
 }
 
@@ -127,7 +128,7 @@ button:active {
         padding: 30px 20px; 
     }
     .monito-contenedor {
-        width: 90px; /* Un poco más pequeño en celulares */
+        width: 90px; 
         top: -50px;
         right: -15px;
     }
